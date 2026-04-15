@@ -1,0 +1,36 @@
+name: Quality Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: |
+          npm init -y
+          npm install jest --save-dev
+
+      - name: Run tests
+        run: npx jest --coverage
+
+      - name: Enforce coverage >= 90%
+        run: |
+          COVERAGE=$(npx jest --coverage --coverageReporters=text-summary | grep "Statements" | awk '{print $3}' | sed 's/%//')
+          echo "Coverage: $COVERAGE%"
+
+          if (( $(echo "$COVERAGE < 90" | bc -l) )); then
+            echo "Coverage below 90%"
+            exit 1
+          fi
