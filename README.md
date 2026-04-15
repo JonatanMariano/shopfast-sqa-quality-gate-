@@ -1,13 +1,13 @@
-# 🧠 ShopFast — Software Quality Assurance (SQA) | Quality Gate Enforcement
+# ShopFast — Software Quality Assurance (SQA) | Quality Gate Enforcement
 
 **Aluno:** Jonatan Mariano da Silva  
 **Matrícula:** 2320518  
 
 ---
 
-## 🎯 Política de Quality Gate (IEEE 730)
+## Política de Quality Gate (IEEE 730)
 
-### 🔒 Regra 1 — Bloqueio por Falha de Validação Transacional
+### Regra 1 — Bloqueio por Falha de Validação Transacional
 Nenhuma funcionalidade que envolva transações financeiras (ex: aplicação de cupom) pode ser promovida para produção sem validação explícita de consistência entre:
 - valor final calculado
 - saldo disponível do meio de pagamento
@@ -17,7 +17,7 @@ Nenhuma funcionalidade que envolva transações financeiras (ex: aplicação de 
 
 ---
 
-### 🔒 Regra 2 — Cobertura mínima obrigatória em regras críticas
+### Regra 2 — Cobertura mínima obrigatória em regras críticas
 Qualquer módulo classificado como "core financeiro/logístico" deve possuir cobertura mínima de testes de **90%**
 
 **Enforcement automatizado:**
@@ -25,15 +25,15 @@ Qualquer módulo classificado como "core financeiro/logístico" deve possuir cob
 
 ---
 
-## ⚠️ Sumário Executivo — Gestão de Risco (Matriz PxI)
+## Sumário Executivo — Gestão de Risco (Matriz PxI)
 
-### 📉 Classificação do incidente:
+### Classificação do incidente:
 - **Probabilidade:** Alta (P4) — ausência de validação transacional
 - **Impacto:** Crítico (I5) — prejuízo financeiro direto + falha logística massiva
 
-➡️ Classificação final: **RISCO EXTREMO (P4 × I5)**
+Classificação final: **RISCO EXTREMO (P4 × I5)**
 
-### 🧠 Mitigação via SQA
+### Mitigação via SQA
 
 A falha ocorreu por ausência de governança preventiva (SQA), permitindo que lógica incompleta fosse promovida.  
 Com a aplicação do Quality Gate definido:
@@ -45,7 +45,7 @@ Isso reduz diretamente o **Change Failure Rate (DORA)** ao eliminar falhas antes
 
 ---
 
-## 🧩 Código — Regra de Negócio Refatorada (Clean Code)
+## Código — Regra de Negócio Refatorada (Clean Code)
 
 A lógica foi isolada, removendo dependências externas e garantindo responsabilidade única:
 
